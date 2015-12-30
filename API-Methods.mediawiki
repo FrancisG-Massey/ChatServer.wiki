@@ -4,6 +4,7 @@ The API is divided into several main sections, listed below.
 
 ==Channel Requests==
 These requests relate directly to channel management. They include listing channel details, joining/leaving channels, alerting channel ranks and bans, and altering channel settings. The first parameter on all channel requests MUST be the channel ID (eg /channel/1/).
+
 {|
 |-
 ! URL
@@ -28,3 +29,11 @@ These requests relate directly to channel management. They include listing chann
 | Allows members with the appropriate permissions to remove users from the member list. Requires a JSONObject with the user's 'session' string and the userID ('userID') of the user they want to remove from the list. 
 |-
 |}
+
+==Member Requests==
+Channel member requests are accessed via the following url: /channel/{id}/members/
+
+===Adding Members===
+To add a new member, the "action" argument must be set to "add" and 'userId' or 'username' set to the ID or name of the user to add as a member. 
+For example, posting the following url will add the user 'test' to the channel: 
+{ "action" : "add", "username" : "test", "session" : <Session Token of user> }
